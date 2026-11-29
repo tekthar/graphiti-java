@@ -24,6 +24,7 @@
     <module>graphiti-core</module>
     <module>graphiti-postgresql</module>
     <module>graphiti-activeobjects</module>
+    <module>graphiti-tests</module>
   </modules>
 
   <properties>
