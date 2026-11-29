@@ -51,14 +51,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** One LLM call the fake client received. */
-final class LlmCall {
-    final String promptName;
-    final List<Message> messages;
-    final Class<?> responseModel;
-    final ModelSize modelSize;
-    final String groupId;
-    final Integer maxTokens;
-    final boolean attributeExtraction;
+public final class LlmCall {
+    public final String promptName;
+    public final List<Message> messages;
+    public final Class<?> responseModel;
+    public final ModelSize modelSize;
+    public final String groupId;
+    public final Integer maxTokens;
+    public final boolean attributeExtraction;
 
     LlmCall(String promptName, List<Message> messages, Class<?> responseModel, ModelSize modelSize, String groupId,
             Integer maxTokens, boolean attributeExtraction) {
@@ -71,7 +71,7 @@ final class LlmCall {
         this.attributeExtraction = attributeExtraction;
     }
 
-    String text() {
+    public String text() {
         List<String> parts = new ArrayList<>();
         for (Message m : messages) {
             parts.add(m.getContent());

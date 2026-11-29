@@ -51,20 +51,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** An LLM client that answers each prompt name with canned JSON and records every call. */
-final class FakeLlmClient extends LLMClient {
+public final class FakeLlmClient extends LLMClient {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private final Map<String, Function<LlmCall, Object>> handlers = new LinkedHashMap<>();
-    final List<LlmCall> calls = Collections.synchronizedList(new ArrayList<>());
+    public final List<LlmCall> calls = Collections.synchronizedList(new ArrayList<>());
 
-    FakeLlmClient() {
+    public FakeLlmClient() {
         this(LLMConfig.DEFAULT_MAX_TOKENS);
     }
 
-    FakeLlmClient(int maxTokens) {
+    public FakeLlmClient(int maxTokens) {
         super(LLMConfig.builder().maxTokens(maxTokens).build());
     }
 
-    List<LlmCall> callsFor(String promptName) {
+    public List<LlmCall> callsFor(String promptName) {
         List<LlmCall> result = new ArrayList<>();
         synchronized (calls) {
             for (LlmCall c : calls) {
@@ -77,12 +77,12 @@ final class FakeLlmClient extends LLMClient {
     }
 
     /** Answers {@code promptName} with the JSON text {@code json}. */
-    FakeLlmClient respond(String promptName, String json) {
+    public FakeLlmClient respond(String promptName, String json) {
         return on(promptName, call -> json);
     }
 
     /** Answers with the handler's result: JSON text, a JsonNode, or an object serialised to JSON. */
-    synchronized FakeLlmClient on(String promptName, Function<LlmCall, Object> handler) {
+    public synchronized FakeLlmClient on(String promptName, Function<LlmCall, Object> handler) {
         handlers.put(promptName, handler);
         return this;
     }

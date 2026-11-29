@@ -19,6 +19,9 @@ from the host: Jira, Confluence or your application hands the driver a `javax.sq
 ## Quick start
 
 ```java
+import com.tekthar.graphiti.AddEpisodeRequest;
+import com.tekthar.graphiti.Graphiti;
+import com.tekthar.graphiti.SearchOptions;
 import com.tekthar.graphiti.driver.postgresql.PostgresDriver;
 import com.tekthar.graphiti.driver.postgresql.PostgresGraphOptions;
 
@@ -32,7 +35,21 @@ PostgresDriver driver = new PostgresDriver(dataSource, PostgresGraphOptions.buil
         .build());
 
 driver.graphOps().buildIndicesAndConstraints(false); // once, or at every start-up: idempotent
+
+Graphiti graphiti = Graphiti.builder(driver)
+        .llmClient(llmClient)
+        .embedder(embedder)                // its dimension must match embeddingDimension
+        .crossEncoder(reranker)
+        .build();                          // every operation returns a CompletableFuture
+
+graphiti.addEpisode(AddEpisodeRequest.builder("note-1", text, "meeting notes", OffsetDateTime.now())
+        .groupId("team-a")
+        .build()).join();
+List<EntityEdge> facts = graphiti.search("Who owns the billing service?",
+        SearchOptions.builder().groupIds(List.of("team-a")).build()).join();
 ```
+
+`graphiti.buildIndicesAndConstraints()` does the same as the `graphOps()` call, as a future.
 
 The driver borrows a connection from the data source for each operation and closes (returns) it when done, so one
 driver instance can be shared by the whole application. `close()` does nothing: the pool belongs to the host.

@@ -120,8 +120,27 @@ public class KnowledgeGraph {
 }
 ```
 
-Hand `driver()` to `Graphiti` as any other `GraphDriver`, with the LLM client and embedder. Do not call the
-driver (or `Graphiti`) before AO is ready: AO starts asynchronously after the plugin is enabled, and calls block until
+Hand `driver()` to `Graphiti` as any other `GraphDriver`, with the LLM client and embedder. Every `Graphiti`
+operation returns a `CompletableFuture` and runs on the executor you give it (by default graphiti-core's worker pool);
+on Data Center, give it a cluster-wide group lock (see below):
+
+```java
+Graphiti graphiti = Graphiti.builder(knowledgeGraph.driver())
+        .llmClient(llmClient)
+        .embedder(embedder)
+        .crossEncoder(reranker)
+        .groupLock(clusterGroupLock)       // Data Center; the default serialises per JVM only
+        .executor(pluginExecutor)          // optional; e.g. a pool the plugin shuts down on disable
+        .build();
+
+AddEpisodeResults added = graphiti.addEpisode(
+        AddEpisodeRequest.builder("issue-123", text, "Jira issue", referenceTime)
+                .groupId("project-abc")
+                .source(EpisodeType.TEXT)
+                .build()).join();
+```
+
+Do not call the driver (or `Graphiti`) before AO is ready: AO starts asynchronously after the plugin is enabled, and calls block until
 it is. Calling from the plugin's enable phase can therefore stall it; start ingestion from a request, a job or an
 event listener instead.
 
@@ -164,9 +183,25 @@ slow beyond a few tens of thousands. Past that, use the PostgreSQL driver.
   once if the plugin broadcasts a cluster message (`ClusterMessagingService`) on which B calls
   `invalidateSearchCache()`. Record reads are always current.
 - Each node holds its own snapshot in its own heap.
-- graphiti-core's group lock serialises ingestion per group within one JVM only. Ingest a given group on one node at
-  a time (for example from a cluster-wide job, or under a `ClusterLockService` lock): two nodes ingesting the same
-  group can deduplicate against stale snapshots and create duplicate entities.
+- graphiti-core's default group lock (`InProcessGroupLock.SHARED`) serialises ingestion per group within one JVM
+  only. Two nodes ingesting the same group can deduplicate against stale snapshots and create duplicate entities, so
+  plug in a cluster-wide `GroupLock` backed by `ClusterLockService` (`Graphiti` acquires and releases it on the same
+  thread, as cluster locks require), and have the lock holder invalidate the other nodes' caches:
+
+  ```java
+  GroupLock clusterGroupLock = (groupId, token) -> {
+      ClusterLock lock = clusterLockService.getLockForName("graphiti.group." + groupId);
+      try {
+          while (!lock.tryLock(1, TimeUnit.SECONDS)) {
+              token.throwIfCancellationRequested();
+          }
+      } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          throw new CancellationException("Interrupted while waiting for the group lock.");
+      }
+      return lock::unlock;
+  };
+  ```
 - Concurrent saves of the same record from two nodes: the last transaction wins (see duplicate rows above).
 
 ## OSGi and packaging

@@ -51,13 +51,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** A deterministic bag-of-words embedder: each word adds 1 to one of 64 dimensions; unit length. */
-final class FakeEmbedder extends EmbedderClient {
+public final class FakeEmbedder extends EmbedderClient {
     private static final Pattern WORD = Pattern.compile("\\w+", Pattern.UNICODE_CHARACTER_CLASS);
-    int batchCalls;
-    int createCalls;
-    final List<List<String>> batches = Collections.synchronizedList(new ArrayList<>());
+    public int batchCalls;
+    public int createCalls;
+    public final List<List<String>> batches = Collections.synchronizedList(new ArrayList<>());
 
-    static float[] textVector(String text) {
+    public static float[] textVector(String text) {
         float[] v = new float[64];
         Matcher m = WORD.matcher(text.toLowerCase(java.util.Locale.ROOT));
         while (m.find()) {
