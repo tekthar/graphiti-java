@@ -1,0 +1,11 @@
+graphiti-java
+Copyright 2026 graphiti-java contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+graphiti-java is a rewrite in Java of Graphiti (https://github.com/getzep/graphiti),
+Copyright 2024 Zep Software, Inc., licensed under the Apache License, Version 2.0,
+by way of graphiti-net (https://github.com/tekthar/graphiti-net), the team's .NET port.
+
+Graphiti and Zep are trademarks of Zep Software, Inc. graphiti-java is an independent
+project. It is not affiliated with, endorsed by, or sponsored by Zep Software, Inc.

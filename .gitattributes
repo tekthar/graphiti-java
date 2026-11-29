@@ -1,0 +1,3 @@
+# Prompt text must match upstream byte for byte. Keep sources and fixtures LF on every platform.
+*.java text eol=lf
+graphiti-core/src/test/resources/** text eol=lf
