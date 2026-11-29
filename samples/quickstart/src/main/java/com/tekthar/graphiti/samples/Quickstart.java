@@ -235,7 +235,8 @@ public final class Quickstart {
             System.out.println("UUID: " + fact.getUuid());
             System.out.println("Fact: " + fact.getFact());
             if (fact.getValidAt() != null) {
-                System.out.println("Valid from: " + FORMAT.format(fact.getValidAt().withOffsetSameInstant(ZoneOffset.UTC)));
+                System.out.println("Valid from: "
+                        + FORMAT.format(fact.getValidAt().withOffsetSameInstant(ZoneOffset.UTC)));
             }
             if (fact.getInvalidAt() != null) {
                 System.out.println("Valid until: "

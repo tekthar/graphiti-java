@@ -1,0 +1,27 @@
+# Keeps the actions ci.yml pins by commit SHA current (the version is the comment after each pin), and the Maven
+# dependencies and plugins.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # Active Objects, SAL, profiling and plugins stay on the Java 8 bytecode releases Jira 9 and Confluence 8 ship
+      # (graphiti-activeobjects/pom.xml explains why); newer releases are Java 17 bytecode and cannot run on Java 11.
+      - dependency-name: "com.atlassian.*"
+      - dependency-name: "net.java.dev.activeobjects:*"
+      # The H2 version Active Objects 5 supports.
+      - dependency-name: "com.h2database:h2"
+      # SLF4J 2 changes the binding mechanism; hosts such as Jira 9 provide SLF4J 1.7.
+      - dependency-name: "org.slf4j:*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      maven-minor-patch:
+        update-types: [minor, patch]

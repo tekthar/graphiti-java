@@ -1,0 +1,50 @@
+# Pushes to main and pull requests build every module and run every test, on the JDKs Jira and Confluence run on
+# (11 for Jira 9 / Confluence 8, 17 and 21 for newer releases), against PostgreSQL with pgvector. The PostgreSQL driver,
+# the Active Objects driver on PostgreSQL, and the parity and acceptance suites run against that service; nothing is
+# skipped. Each action is pinned by commit SHA, its version in a comment; Dependabot keeps them current
+# (.github/dependabot.yml).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["11", "17", "21"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: graphiti_pg_tests
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      GRAPHITI_TEST_POSTGRES: "jdbc:postgresql://localhost:5432/graphiti_pg_tests?user=postgres&password=postgres"
+      GRAPHITI_AO_TEST_POSTGRES_URL: "jdbc:postgresql://localhost:5432/graphiti_ao_tests"
+      GRAPHITI_AO_TEST_POSTGRES_USER: postgres
+      GRAPHITI_AO_TEST_POSTGRES_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Create the Active Objects test database
+        run: PGPASSWORD=postgres psql -h localhost -U postgres -c "CREATE DATABASE graphiti_ao_tests"
+      - run: mvn -B -ntp install

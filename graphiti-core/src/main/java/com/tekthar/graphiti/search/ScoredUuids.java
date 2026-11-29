@@ -1,4 +1,3 @@
-// Copyright 2024, Zep Software, Inc.
 // Copyright 2026, graphiti-java contributors
 // Licensed under the Apache License, Version 2.0. See LICENSE.
 //
