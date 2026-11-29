@@ -48,11 +48,7 @@
             </manifestEntries>
           </archive>
         </configuration>
-      </plugin>
-      <!-- Builds a test-jar so storage drivers can reuse the driver conformance suite. -->
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
+        <!-- Builds a test-jar so storage drivers can reuse the driver conformance suite. -->
         <executions>
           <execution>
             <goals><goal>test-jar</goal></goals>
