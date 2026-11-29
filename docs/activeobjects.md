@@ -218,7 +218,8 @@ slow beyond a few tens of thousands. Past that, use the PostgreSQL driver.
   the embedded jars.
 - AO creates proxies of the entity interfaces with the plugin's class loader, so the interfaces must be in a jar the
   plugin embeds (they are in `graphiti-activeobjects`), and the `<ao>` module must name them.
-- The library compiles against AO 6.1.14 and SAL 4.4 (Java 8 bytecode). It uses only AO API that is the same in AO 3.2,
+- The library compiles and is tested against AO 5.0.4 and SAL 4.4 (Java 8 bytecode; AO 6.x and later are Java 17
+  bytecode), on JDK 11 and JDK 21. It uses only AO API that is the same in AO 3.2,
   5.0, 6.1, 7.0 and 8.0 (checked against their `ActiveObjects` interface): `find` with `Query`, `create` from maps,
   `deleteWithSQL` and `executeInTransaction`.
 
