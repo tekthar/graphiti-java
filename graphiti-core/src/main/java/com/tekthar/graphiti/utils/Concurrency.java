@@ -100,9 +100,11 @@ public final class Concurrency {
                 }
                 semaphore.acquire();
                 FutureTask<T> task = new FutureTask<>(() -> {
-                    try (GraphitiCallContext.Scope ignored = GraphitiCallContext.restore(context)) {
+                    GraphitiCallContext.Scope scope = GraphitiCallContext.restore(context);
+                    try {
                         return operation.get();
                     } finally {
+                        scope.close();
                         semaphore.release();
                     }
                 });
