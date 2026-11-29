@@ -6,6 +6,7 @@
 
 package com.tekthar.graphiti.prompts;
 
+import com.tekthar.graphiti.utils.Unicode15;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.lang.reflect.Array;
 import java.math.BigDecimal;
@@ -416,7 +417,7 @@ public final class PythonText {
      * {@link Locale#ROOT} also does.
      */
     public static String lower(String text) {
-        return text.toLowerCase(Locale.ROOT);
+        return Unicode15.toLowerCase(text);
     }
 
     private static int compareCodePoints(String x, String y) {
@@ -543,12 +544,12 @@ public final class PythonText {
         sb.append(quote);
     }
 
-    /** Python's {@code str.isprintable()} for one code point, by Java's Unicode tables. */
+    /** Python's {@code str.isprintable()} for one code point, by Unicode 15.0 ({@link Unicode15}). */
     private static boolean isPrintable(int codePoint) {
         if (codePoint == ' ') {
             return true;
         }
-        switch (Character.getType(codePoint)) {
+        switch (Unicode15.getType(codePoint)) {
             case Character.CONTROL:
             case Character.FORMAT:
             case Character.SURROGATE:

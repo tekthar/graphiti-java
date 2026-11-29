@@ -7,6 +7,7 @@
 
 package com.tekthar.graphiti.maintenance;
 
+import com.tekthar.graphiti.utils.Unicode15;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.tekthar.graphiti.CancellationToken;
 import com.tekthar.graphiti.GraphitiClients;
@@ -334,7 +335,7 @@ public final class NodeOperations {
             if (i + 1 >= n) {
                 return i;
             }
-            if (text.charAt(i + 1) == ' ' && i + 2 < n && Character.isUpperCase(text.charAt(i + 2))) {
+            if (text.charAt(i + 1) == ' ' && i + 2 < n && Unicode15.isUpperCase(text.codePointAt(i + 2))) {
                 return i;
             }
         }

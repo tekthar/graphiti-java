@@ -178,7 +178,7 @@ public final class ContentChunking {
                 continue;
             }
             String cleaned = trim(words.get(i), WORD_PUNCTUATION);
-            if (!cleaned.isEmpty() && Character.isUpperCase(cleaned.charAt(0)) && !pyIsUpper(cleaned)) {
+            if (!cleaned.isEmpty() && Unicode15.isUpperCase(cleaned.codePointAt(0)) && !pyIsUpper(cleaned)) {
                 capitalizedCount++;
             }
         }
@@ -764,14 +764,15 @@ public final class ContentChunking {
     // Python's str.isupper(): at least one cased character, and no lowercase one.
     private static boolean pyIsUpper(String text) {
         boolean hasCased = false;
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            if (Character.isLowerCase(c)) {
+        for (int i = 0; i < text.length(); ) {
+            int c = text.codePointAt(i);
+            if (Unicode15.isLowerCase(c)) {
                 return false;
             }
-            if (Character.isUpperCase(c)) {
+            if (Unicode15.isUpperCase(c)) {
                 hasCased = true;
             }
+            i += Character.charCount(c);
         }
         return hasCased;
     }

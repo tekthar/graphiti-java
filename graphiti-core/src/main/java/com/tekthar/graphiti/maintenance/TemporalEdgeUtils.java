@@ -6,6 +6,7 @@
 
 package com.tekthar.graphiti.maintenance;
 
+import com.tekthar.graphiti.utils.Unicode15;
 import com.tekthar.graphiti.models.EntityEdge;
 import com.tekthar.graphiti.utils.DateTimeUtils;
 import com.tekthar.graphiti.utils.PythonDateTime;
@@ -140,7 +141,7 @@ public final class TemporalEdgeUtils {
      * word boundary in Python.
      */
     private static Pattern pythonIgnoreCase(String pattern) {
-        String word = "[\\p{L}\\p{N}_]";
+        String word = "[" + Unicode15.letterOrNumberClass() + "_]";
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < pattern.length(); i++) {
             char c = pattern.charAt(i);

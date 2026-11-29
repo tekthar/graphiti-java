@@ -29,7 +29,9 @@
       <version>${project.version}</version>
     </dependency>
 
-    <!-- Provided by the Jira or Confluence host. 6.1.x is Java 8 bytecode; the entity API is the same in 7.x and 8.x. -->
+    <!-- Provided by the Jira or Confluence host. Built and tested against 5.0.4, the newest release in Java 8 bytecode
+         (6.x and later are Java 17 bytecode, so tests against them cannot run on a Java 11 JVM). The driver uses only
+         API present unchanged from 3.2 to 8.0, so the same jar runs on Jira 9 / Confluence 8 and on newer hosts. -->
     <dependency>
       <groupId>com.atlassian.activeobjects</groupId>
       <artifactId>activeobjects-plugin</artifactId>
@@ -85,13 +87,13 @@
     <dependency>
       <groupId>com.atlassian.profiling</groupId>
       <artifactId>atlassian-profiling</artifactId>
-      <version>5.0.8</version>
+      <version>3.6.1</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.atlassian.plugins</groupId>
       <artifactId>atlassian-plugins-api</artifactId>
-      <version>8.1.18</version>
+      <version>7.0.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>

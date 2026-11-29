@@ -5,6 +5,7 @@
 
 package com.tekthar.graphiti.driver;
 
+import com.tekthar.graphiti.utils.Unicode15;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +48,7 @@ public final class FullText {
         for (int i = 0; i < runes.length; i++) {
             int rune = runes[i];
             if (isWordRune(rune)) {
-                current.appendCodePoint(Character.toLowerCase(rune));
+                current.appendCodePoint(Unicode15.toLowerCase(rune));
                 continue;
             }
 
@@ -72,10 +73,10 @@ public final class FullText {
     }
 
     private static boolean isWordRune(int rune) {
-        if (Character.isLetterOrDigit(rune)) {
+        if (Unicode15.isLetterOrDigit(rune)) {
             return true;
         }
-        int type = Character.getType(rune);
+        int type = Unicode15.getType(rune);
         return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
                 || type == Character.CONNECTOR_PUNCTUATION;
     }
@@ -87,7 +88,7 @@ public final class FullText {
                 || c == 0xFE13 || c == 0xFE55 || c == 0xFF1A;
         boolean midNum = c == '.' || c == ',' || c == ';' || c == '\'' || c == 0x2019 || c == 0x066C || c == 0xFE50
                 || c == 0xFE54 || c == 0xFF0C || c == 0xFF1B;
-        return (midLetter && Character.isLetter(before) && Character.isLetter(after))
-                || (midNum && Character.isDigit(before) && Character.isDigit(after));
+        return (midLetter && Unicode15.isLetter(before) && Unicode15.isLetter(after))
+                || (midNum && Unicode15.isDigit(before) && Unicode15.isDigit(after));
     }
 }
