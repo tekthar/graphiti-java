@@ -42,6 +42,14 @@
       <version>${activeobjects.version}</version>
       <scope>provided</scope>
     </dependency>
+    <!-- TransactionCallback, for ActiveObjects.executeInTransaction. 4.x is Java 8 bytecode (Jira 9 / Confluence 8);
+         the interface is unchanged in later SAL versions. -->
+    <dependency>
+      <groupId>com.atlassian.sal</groupId>
+      <artifactId>sal-api</artifactId>
+      <version>4.4.4</version>
+      <scope>provided</scope>
+    </dependency>
 
     <dependency>
       <groupId>com.tekthar.graphiti</groupId>
@@ -58,6 +66,44 @@
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- The Active Objects test library: EntityManager setup against an embedded database, and TestActiveObjects. -->
+    <dependency>
+      <groupId>com.atlassian.activeobjects</groupId>
+      <artifactId>activeobjects-test</artifactId>
+      <version>${activeobjects.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.activeobjects</groupId>
+      <artifactId>activeobjects-test</artifactId>
+      <version>${activeobjects.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Needed at run time by the Active Objects EntityManager; the Jira or Confluence host provides them. -->
+    <dependency>
+      <groupId>com.atlassian.profiling</groupId>
+      <artifactId>atlassian-profiling</artifactId>
+      <version>5.0.8</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.atlassian.plugins</groupId>
+      <artifactId>atlassian-plugins-api</artifactId>
+      <version>8.1.18</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.1.210</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- For the optional PostgreSQL run (GRAPHITI_AO_TEST_POSTGRES_URL). -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
