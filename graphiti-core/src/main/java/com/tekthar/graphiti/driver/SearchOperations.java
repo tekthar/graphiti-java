@@ -16,7 +16,7 @@ import java.util.Set;
 
 /**
  * Full-text, vector and graph search. Results come back most relevant first, without embeddings. {@code groupIds}
- * {@code null} or empty means all groups. Vector searches return only results with cosine similarity at least
+ * {@code null} means all groups; an empty list matches nothing. Vector searches return only results with cosine similarity at least
  * {@code minScore}. Callers usually pass {@link com.tekthar.graphiti.search.SearchDefaults#RELEVANT_SCHEMA_LIMIT}
  * and {@link com.tekthar.graphiti.search.SearchDefaults#DEFAULT_MIN_SCORE}.
  */
