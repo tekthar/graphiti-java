@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.tekthar.graphiti</groupId>
+    <artifactId>graphiti-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>graphiti-activeobjects</artifactId>
+  <name>graphiti-activeobjects</name>
+  <description>Storage in Atlassian Active Objects, for Jira and Confluence plugins. Search runs in process.</description>
+
+  <repositories>
+    <repository>
+      <id>atlassian-public</id>
+      <url>https://maven.artifacts.atlassian.com/</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.tekthar.graphiti</groupId>
+      <artifactId>graphiti-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- Provided by the Jira or Confluence host. 6.1.x is Java 8 bytecode; the entity API is the same in 7.x and 8.x. -->
+    <dependency>
+      <groupId>com.atlassian.activeobjects</groupId>
+      <artifactId>activeobjects-plugin</artifactId>
+      <version>${activeobjects.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.activeobjects</groupId>
+      <artifactId>activeobjects-core</artifactId>
+      <version>${activeobjects.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>com.tekthar.graphiti</groupId>
+      <artifactId>graphiti-core</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>com.tekthar.graphiti.activeobjects</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
