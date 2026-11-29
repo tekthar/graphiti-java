@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.tekthar.graphiti.CancellationToken;
 import com.tekthar.graphiti.driver.GraphDriver;
+import com.tekthar.graphiti.driver.inmemory.InMemoryGraphDriver;
 import com.tekthar.graphiti.models.EntityEdge;
 import com.tekthar.graphiti.models.EntityNode;
 import com.tekthar.graphiti.models.EpisodeType;
@@ -31,13 +32,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /** The episode access filter (graphiti-net extension), against the in-memory driver. */
 class EpisodeAccessFilterTest {
-    private static final String NEEDS_IN_MEMORY = "needs InMemoryGraphDriver; enabled after merge";
-    private static final String IN_MEMORY_DRIVER = "com.tekthar.graphiti.driver.inmemory.InMemoryGraphDriver";
     private static final OffsetDateTime NOW = OffsetDateTime.of(2026, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC);
     private static final List<String> READABLE = Arrays.asList("ep-public", "ep-other");
 
@@ -50,10 +48,8 @@ class EpisodeAccessFilterTest {
         }
     }
 
-    // Created by name so this class compiles before the in-memory driver is merged; replace with a direct
-    // constructor call once it is.
-    private GraphDriver inMemoryDriver() throws ReflectiveOperationException {
-        driver = (GraphDriver) Class.forName(IN_MEMORY_DRIVER).getDeclaredConstructor().newInstance();
+    private GraphDriver inMemoryDriver() {
+        driver = new InMemoryGraphDriver();
         return driver;
     }
 
@@ -119,7 +115,7 @@ class EpisodeAccessFilterTest {
      * Two groups. In g1, "ep-secret" is unreadable. The hidden records match the query best, so a filter applied after
      * the limit would return too few results.
      */
-    private void seed() throws ReflectiveOperationException {
+    private void seed() {
         List<EpisodicNode> episodes = Arrays.asList(
                 episode("ep-public", "g1", "alpha report"),
                 episode("ep-secret", "g1", "alpha alpha alpha secret"),
@@ -163,7 +159,6 @@ class EpisodeAccessFilterTest {
     }
 
     @Test
-    @Disabled(NEEDS_IN_MEMORY)
     void withoutAFilterTheHiddenRecordsRankFirst() throws Exception {
         seed();
 
@@ -176,7 +171,6 @@ class EpisodeAccessFilterTest {
     }
 
     @Test
-    @Disabled(NEEDS_IN_MEMORY)
     void filterHidesRecordsBehindUnreadableEpisodesAndStillFillsTheLimit() throws Exception {
         seed();
         Filter filter = new Filter(READABLE);
@@ -198,7 +192,6 @@ class EpisodeAccessFilterTest {
     }
 
     @Test
-    @Disabled(NEEDS_IN_MEMORY)
     void anyMentionRuleShowsEntitiesWithOneReadableMention() throws Exception {
         seed();
         Filter filter = new Filter(READABLE, EntityVisibility.ANY_MENTION_READABLE);
@@ -211,7 +204,6 @@ class EpisodeAccessFilterTest {
     }
 
     @Test
-    @Disabled(NEEDS_IN_MEMORY)
     void filterChecksEachScopeInOneBatch() throws Exception {
         seed();
         Filter filter = new Filter(READABLE);
